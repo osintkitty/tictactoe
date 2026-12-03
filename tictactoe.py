@@ -211,6 +211,23 @@ def quit_game(event=None):
     show_message("Au revoir !", "royalblue")
     window.after(800, window.destroy)
 
+# crée le bouton Nouvelle partie
+def create_restart_button():
+    button = tk.Button(window, text="Nouvelle partie", command=new_game)
+    button.pack(pady=5)
+
+
+# vide la grille et recommence avec le joueur 1
+def new_game():
+    global player, game_over
+    for i in range(len(board)):
+        board[i] = " "
+    player = 1
+    game_over = False
+    show_board()
+    show_turn()
+    show_message("Nouvelle partie !")
+
 def main():
     global window
     window = tk.Tk()
@@ -222,7 +239,7 @@ def main():
     create_board()
     create_input()
     create_message_label()
-
+    create_restart_button()
     show_board()
     show_turn()
 
