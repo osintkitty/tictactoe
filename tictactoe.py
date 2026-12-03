@@ -102,7 +102,12 @@ def read_input(event=None):
     text = entry.get()
     entry.delete(0, tk.END)
 
-    show_message(f"Vous avez sélectionné {text}")
+    position = demande_position(text)
+    if position is None:
+        return
+
+    show_message(f"Vous avez sélectionné {position + 1}")
+    board[position] = SYMBOLS[player]
     switch_player()
     show_board()
     show_turn()
@@ -118,6 +123,29 @@ def create_message_label():
 # affiche un message sous la grille
 def show_message(text, color="black"):
     message_label.config(text=text, fg=color)
+
+
+# vérifie la saisie : retourne l'index de la case (0 à 8), ou None si erreur
+def demande_position(text):
+    text = text.lstrip()
+    text = text.rstrip()
+
+    if not text.isdigit():
+        show_message("Erreur : il faut entrer un chiffre de 1 à 9.", "red")
+        return None
+
+    # number et position sont locales : elles n'existent que dans cette fonction
+    number = int(text)
+    if number < 1 or number > 9:
+        show_message("Erreur : le numéro doit être entre 1 et 9.", "red")
+        return None
+
+    position = number - 1
+    if board[position] != " ":
+        show_message(f"Erreur : la case {number} est déjà prise.", "red")
+        return None
+
+    return position
 
 
 def main():
