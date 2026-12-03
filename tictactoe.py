@@ -14,8 +14,14 @@ import tkinter as tk
 # board[0] = case 1, board[8] = case 9, " " = case vide
 board = [" ", " ", " ", " ", " ", " ", " ", " ", " "]
 
+player = 1
+SYMBOLS = {1: "X", 2: "O"}
+
 window = None
 cells = []
+turn_label = None
+entry = None
+message_label = None
 
 
 # affiche l'explication du jeu en haut de la fenêtre
@@ -54,6 +60,66 @@ def show_board():
             cells[i].config(text="O", fg="crimson")
 
 
+# crée le label qui dit à qui c'est le tour
+def create_turn_label():
+    global turn_label
+    turn_label = tk.Label(window, font=("Arial", 13, "bold"))
+    turn_label.pack(pady=5)
+
+
+# affiche quel joueur doit jouer
+def show_turn():
+    turn_label.config(text=f"Joueur {player} ({SYMBOLS[player]}) entrez un numéro de case de 1 à 9 :")
+
+
+# passe du joueur 1 au joueur 2 et inversement
+def switch_player():
+    # global car on modifie player, sinon Python crée une variable locale
+    global player
+    if player == 1:
+        player = 2
+    else:
+        player = 1
+
+
+# crée le champ de saisie et le bouton Valider (Entrée marche aussi)
+def create_input():
+    global entry
+    frame = tk.Frame(window)
+    frame.pack(pady=5)
+
+    entry = tk.Entry(frame, width=5, font=("Arial", 16), justify="center")
+    entry.pack(side="left", padx=5)
+    entry.focus()
+    entry.bind("<Return>", read_input)
+
+    button = tk.Button(frame, text="Valider", command=read_input)
+    button.pack(side="left", padx=5)
+
+
+# appelée quand le joueur valide sa saisie
+def read_input(event=None):
+    text = entry.get()
+    entry.delete(0, tk.END)
+
+    show_message(f"Vous avez sélectionné {text}")
+    switch_player()
+    show_board()
+    show_turn()
+
+
+# crée le label pour les messages et les erreurs
+def create_message_label():
+    global message_label
+    message_label = tk.Label(window, font=("Arial", 11))
+    message_label.pack(pady=5)
+
+
+# affiche un message sous la grille
+def show_message(text, color="black"):
+    message_label.config(text=text, fg=color)
+
+
 def main():
     global window
     window = tk.Tk()
@@ -61,9 +127,13 @@ def main():
     window.resizable(False, False)
 
     show_rules()
+    create_turn_label()
     create_board()
+    create_input()
+    create_message_label()
 
     show_board()
+    show_turn()
 
     window.mainloop()
 
