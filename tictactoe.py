@@ -9,6 +9,7 @@ Date          : 2026-12-03
 """
 
 import tkinter as tk
+import random
 
 # variables globales : visibles dans toutes les fonctions
 # board[0] = case 1, board[8] = case 9, " " = case vide
@@ -29,6 +30,7 @@ cells = []
 turn_label = None
 entry = None
 message_label = None
+vs_computer = None
 
 
 # affiche l'explication du jeu en haut de la fenêtre
@@ -112,6 +114,9 @@ def read_input(event=None):
     if game_over:
         return
 
+    if vs_computer.get() and player == 2:
+        return
+
     position = demande_position(text)
     if position is None:
         return
@@ -167,6 +172,8 @@ def play_move(position):
     else:
         switch_player()
         show_turn()
+        if vs_computer.get() and player == 2:
+            window.after(600, computer_move)
 
 
 # True si symbol est aligné 3 fois (ligne, colonne ou diagonale)
@@ -211,6 +218,36 @@ def quit_game(event=None):
     show_message("Au revoir !", "royalblue")
     window.after(800, window.destroy)
 
+# crée la case à cocher pour jouer contre l'ordi
+def create_computer_option():
+    global vs_computer
+    vs_computer = tk.BooleanVar(value=False)
+    checkbox = tk.Checkbutton(window, text="Jouer contre l'ordi (il joue O)",
+                              variable=vs_computer, command=mode_changed)
+    checkbox.pack(pady=5)
+
+
+# appelée quand on coche ou décoche la case de l'ordi
+def mode_changed():
+    # si on coche pendant le tour du joueur 2, il joue directement
+    if vs_computer.get() and player == 2 and not game_over:
+        window.after(600, computer_move)
+
+
+# l'ordi joue une case vide au hasard
+def computer_move():
+    if game_over or player != 2 or not vs_computer.get():
+        return
+
+    empty_cells = []
+    for i in range(len(board)):
+        if board[i] == " ":
+            empty_cells.append(i)
+
+    position = random.choice(empty_cells)
+    show_message(f"L'ordi a choisi la case {position + 1}")
+    play_move(position)
+
 def main():
     global window
     window = tk.Tk()
@@ -222,6 +259,8 @@ def main():
     create_board()
     create_input()
     create_message_label()
+    create_computer_option()
+    create_quit_label()
 
     show_board()
     show_turn()
