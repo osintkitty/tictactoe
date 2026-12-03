@@ -16,6 +16,13 @@ board = [" ", " ", " ", " ", " ", " ", " ", " ", " "]
 
 player = 1
 SYMBOLS = {1: "X", 2: "O"}
+game_over = False
+
+WINNING_LINES = [
+    (0, 1, 2), (3, 4, 5), (6, 7, 8),
+    (0, 3, 6), (1, 4, 7), (2, 5, 8),
+    (0, 4, 8), (2, 4, 6),
+]
 
 window = None
 cells = []
@@ -102,15 +109,15 @@ def read_input(event=None):
     text = entry.get()
     entry.delete(0, tk.END)
 
+    if game_over:
+        return
+
     position = demande_position(text)
     if position is None:
         return
 
     show_message(f"Vous avez sélectionné {position + 1}")
-    board[position] = SYMBOLS[player]
-    switch_player()
-    show_board()
-    show_turn()
+    play_move(position)
 
 
 # crée le label pour les messages et les erreurs
@@ -146,6 +153,45 @@ def demande_position(text):
         return None
 
     return position
+
+
+# place le symbole puis regarde si la partie est finie
+def play_move(position):
+    board[position] = SYMBOLS[player]
+    show_board()
+
+    if check_win(SYMBOLS[player]):
+        end_game(f"Bravo ! Le joueur {player} ({SYMBOLS[player]}) a gagné !")
+    elif board_full():
+        end_game("Match nul !")
+    else:
+        switch_player()
+        show_turn()
+
+
+# True si symbol est aligné 3 fois (ligne, colonne ou diagonale)
+def check_win(symbol):
+    for i in range(len(WINNING_LINES)):
+        a, b, c = WINNING_LINES[i]
+        if board[a] == symbol and board[b] == symbol and board[c] == symbol:
+            return True
+    return False
+
+
+# True si toutes les cases sont remplies
+def board_full():
+    for i in range(len(board)):
+        if board[i] == " ":
+            return False
+    return True
+
+
+# affiche le résultat et bloque la partie
+def end_game(text):
+    global game_over
+    game_over = True
+    turn_label.config(text=text)
+    show_message("Partie terminée !")
 
 
 def main():
