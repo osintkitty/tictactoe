@@ -6,6 +6,8 @@ Description   : Jeu de tic tac toe pour deux joueurs avec une interface Tkinter.
 Auteurs       : Chris Pinto Quinteros
                 Noa Stuber
 Date          : 2026-12-03
+
+Version       : 1.0.0
 """
 
 import tkinter as tk
