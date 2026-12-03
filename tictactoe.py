@@ -4,9 +4,8 @@
 Description   : Jeu de tic tac toe pour deux joueurs avec une interface Tkinter.
 
 Auteurs       : Chris Pinto Quinteros
-                Noa Stubre
-Date          : 03.12.2026
-Version       : 0.1.0
+                Noa Stuber
+Date          : 2026-12-03
 """
 
 def main():
