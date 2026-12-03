@@ -193,6 +193,23 @@ def end_game(text):
     turn_label.config(text=text)
     show_message("Partie terminée !")
 
+# crée le label qui explique Q et active la touche
+def create_quit_label():
+    quit_label = tk.Label(window, text="Appuie sur la touche Q pour quitter le jeu.",
+                          font=("Arial", 10, "italic"), fg="gray")
+    quit_label.pack(side="bottom", pady=8)
+
+    window.bind("<q>", quit_game)
+    window.bind("<Q>", quit_game)
+
+
+# dit au revoir puis ferme la fenêtre après 0,8 seconde
+def quit_game(event=None):
+    # sinon un deuxième appui sur Q essaie de fermer une fenêtre déjà fermée
+    window.unbind("<q>")
+    window.unbind("<Q>")
+    show_message("Au revoir !", "royalblue")
+    window.after(800, window.destroy)
 
 def main():
     global window
