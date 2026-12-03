@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 
 """
-Description   :
+Description   : Petit projet de tic tac toe en Python fait en bînome
 
-Auteurs       : Prénom Nom
-                Prénom Nom
-Date          : AAAA-MM-JJ
+Auteurs       : Noa Stuber
+                Chris Pinto Quinteros
+Date          : 2026-12-03
 Version       : 0.1.0
 """
 
