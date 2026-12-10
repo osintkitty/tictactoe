@@ -20,8 +20,6 @@ Version : 0.1.0
 #        - non : changer de joueur et revenir au point 2
 #        - oui : afficher "Match nul" et arrêter
 
-
-
 grid = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 
@@ -79,6 +77,14 @@ def verifie_victoire(symbol):
         return True
     return False
 
+
+def grille_pleine():
+    for cell in grid:
+        if cell != "X" and cell != "O":
+            return False
+    return True
+
+
 def main():
     player = 1
     show_rules()
@@ -89,10 +95,24 @@ def main():
         print(f"Vous avez sélectionné {position}")
 
         if player == 1:
-            grid[position - 1] = "X"
+            symbol = "X"
+        else:
+            symbol = "O"
+        grid[position - 1] = symbol
+
+        if verifie_victoire(symbol):
+            show_grid()
+            print(f"Le joueur {player} a gagné !")
+            break
+
+        if grille_pleine():
+            show_grid()
+            print("Match nul")
+            break
+
+        if player == 1:
             player = 2
         else:
-            grid[position - 1] = "O"
             player = 1
 
 
