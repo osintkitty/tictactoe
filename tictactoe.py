@@ -41,13 +41,27 @@ def show_grid():
           f"{line}\n")
 
 
+def demande_position(player):
+    while True:
+        entry = input(f"Joueur {player} entrez un numéro de case de 1 à 9: ")
+        entry = entry.lstrip()
+        entry = entry.rstrip()
+
+        if entry not in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
+            print("Erreur : entrez un chiffre de 1 à 9.")
+        elif grid[int(entry) - 1] == "X" or grid[int(entry) - 1] == "O":
+            print("Erreur : cette case est déjà prise.")
+        else:
+            return int(entry)
+            
+
 def main():
     player = 1
     show_rules()
 
     while True:
         show_grid()
-        position = int(input(f"Joueur {player} entrez un numéro de case de 1 à 9: "))
+        position = demande_position(player)
         print(f"Vous avez sélectionné {position}")
 
         if player == 1:
