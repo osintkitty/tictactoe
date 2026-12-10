@@ -4,7 +4,7 @@ Description : Projet à deux d'un morpion en utilisant git
 Auteurs : Chris Pinto
           Noa Stuber
 Date : 2026-12-10
-Version : 0.1.0
+Version : 0.2.0
 """
 
 # Pseudo-code :
@@ -53,7 +53,37 @@ def demande_position(player):
             print("Erreur : cette case est déjà prise.")
         else:
             return int(entry)
-            
+
+
+def verifie_victoire(symbol):
+    # Lignes
+    if grid[0] == symbol and grid[1] == symbol and grid[2] == symbol:
+        return True
+    if grid[3] == symbol and grid[4] == symbol and grid[5] == symbol:
+        return True
+    if grid[6] == symbol and grid[7] == symbol and grid[8] == symbol:
+        return True
+    # Colonnes
+    if grid[0] == symbol and grid[3] == symbol and grid[6] == symbol:
+        return True
+    if grid[1] == symbol and grid[4] == symbol and grid[7] == symbol:
+        return True
+    if grid[2] == symbol and grid[5] == symbol and grid[8] == symbol:
+        return True
+    # Diagonales
+    if grid[0] == symbol and grid[4] == symbol and grid[8] == symbol:
+        return True
+    if grid[2] == symbol and grid[4] == symbol and grid[6] == symbol:
+        return True
+    return False
+
+
+def grille_pleine():
+    for cell in grid:
+        if cell != "X" and cell != "O":
+            return False
+    return True
+
 
 def main():
     player = 1
@@ -65,10 +95,24 @@ def main():
         print(f"Vous avez sélectionné {position}")
 
         if player == 1:
-            grid[position - 1] = "X"
+            symbol = "X"
+        else:
+            symbol = "O"
+        grid[position - 1] = symbol
+
+        if verifie_victoire(symbol):
+            show_grid()
+            print(f"Le joueur {player} a gagné !")
+            break
+
+        if grille_pleine():
+            show_grid()
+            print("Match nul")
+            break
+
+        if player == 1:
             player = 2
         else:
-            grid[position - 1] = "O"
             player = 1
 
 
