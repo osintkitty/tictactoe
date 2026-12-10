@@ -4,7 +4,7 @@ Description : Projet à deux d'un morpion en utilisant git
 Auteurs : Chris Pinto
           Noa Stuber
 Date : 2026-12-10
-Version : 0.1.0
+Version : 0.2.0
 """
 
 # Pseudo-code :
