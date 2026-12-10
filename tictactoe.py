@@ -20,8 +20,30 @@ Version : 0.1.0
 #        - non : changer de joueur et revenir au point 2
 #        - oui : afficher "Match nul" et arrêter
 
+grid = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+
+def show_rules():
+    print("=== TIC TAC TOE ===\n"
+          "Le joueur 1 joue les X, le joueur 2 joue les O.\n"
+          "Chacun son tour, choisissez une case de 1 à 9.\n"
+          "Le premier qui aligne 3 symboles gagne !\n")
+
+
+def show_grid():
+    line = "+---+---+---+"
+    print(f"{line}\n"
+          f"| {grid[0]} | {grid[1]} | {grid[2]} |\n"
+          f"{line}\n"
+          f"| {grid[3]} | {grid[4]} | {grid[5]} |\n"
+          f"{line}\n"
+          f"| {grid[6]} | {grid[7]} | {grid[8]} |\n"
+          f"{line}\n")
+
+
 def main():
     pass
+
 
 if __name__ == "__main__":
     main()
