@@ -20,6 +20,8 @@ Version : 0.1.0
 #        - non : changer de joueur et revenir au point 2
 #        - oui : afficher "Match nul" et arrêter
 
+
+
 grid = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 
@@ -53,7 +55,29 @@ def demande_position(player):
             print("Erreur : cette case est déjà prise.")
         else:
             return int(entry)
-            
+
+
+def verifie_victoire(symbol):
+    # Lignes
+    if grid[0] == symbol and grid[1] == symbol and grid[2] == symbol:
+        return True
+    if grid[3] == symbol and grid[4] == symbol and grid[5] == symbol:
+        return True
+    if grid[6] == symbol and grid[7] == symbol and grid[8] == symbol:
+        return True
+    # Colonnes
+    if grid[0] == symbol and grid[3] == symbol and grid[6] == symbol:
+        return True
+    if grid[1] == symbol and grid[4] == symbol and grid[7] == symbol:
+        return True
+    if grid[2] == symbol and grid[5] == symbol and grid[8] == symbol:
+        return True
+    # Diagonales
+    if grid[0] == symbol and grid[4] == symbol and grid[8] == symbol:
+        return True
+    if grid[2] == symbol and grid[4] == symbol and grid[6] == symbol:
+        return True
+    return False
 
 def main():
     player = 1
