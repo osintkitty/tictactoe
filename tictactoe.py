@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Description :
-Auteurs : Prénom Nom
-Prénom Nom
+Auteurs : Noa Stuber
+Chris Pinto
 Date : AAAA-MM-JJ
 Version : 0.1.0
 """
