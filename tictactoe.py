@@ -42,7 +42,20 @@ def show_grid():
 
 
 def main():
-    pass
+    player = 1
+    show_rules()
+
+    while True:
+        show_grid()
+        position = int(input(f"Joueur {player} entrez un numéro de case de 1 à 9: "))
+        print(f"Vous avez sélectionné {position}")
+
+        if player == 1:
+            grid[position - 1] = "X"
+            player = 2
+        else:
+            grid[position - 1] = "O"
+            player = 1
 
 
 if __name__ == "__main__":
