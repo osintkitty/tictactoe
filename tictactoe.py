@@ -78,42 +78,33 @@ def verifie_victoire(symbol):
     return False
 
 
-def grille_pleine():
-    for cell in grid:
-        if cell != "X" and cell != "O":
-            return False
-    return True
-
-
 def main():
-    player = 1
+    move_count = 0
     show_rules()
 
     while True:
+        if move_count % 2 == 0:
+            player = 1
+            symbol = "X"
+        else:
+            player = 2
+            symbol = "O"
+
         show_grid()
         position = demande_position(player)
         print(f"Vous avez sélectionné {position}")
-
-        if player == 1:
-            symbol = "X"
-        else:
-            symbol = "O"
         grid[position - 1] = symbol
+        move_count = move_count + 1
 
         if verifie_victoire(symbol):
             show_grid()
             print(f"Le joueur {player} a gagné !")
             break
 
-        if grille_pleine():
+        if move_count == 9:
             show_grid()
             print("Match nul")
             break
-
-        if player == 1:
-            player = 2
-        else:
-            player = 1
 
 
 if __name__ == "__main__":
