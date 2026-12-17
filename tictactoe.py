@@ -55,26 +55,37 @@ def demande_position(player):
             return int(entry)
 
 
-def verifie_victoire(symbol):
-    # Lignes
-    if grid[0] == symbol and grid[1] == symbol and grid[2] == symbol:
-        return True
-    if grid[3] == symbol and grid[4] == symbol and grid[5] == symbol:
-        return True
-    if grid[6] == symbol and grid[7] == symbol and grid[8] == symbol:
-        return True
-    # Colonnes
-    if grid[0] == symbol and grid[3] == symbol and grid[6] == symbol:
-        return True
-    if grid[1] == symbol and grid[4] == symbol and grid[7] == symbol:
-        return True
-    if grid[2] == symbol and grid[5] == symbol and grid[8] == symbol:
-        return True
-    # Diagonales
-    if grid[0] == symbol and grid[4] == symbol and grid[8] == symbol:
-        return True
-    if grid[2] == symbol and grid[4] == symbol and grid[6] == symbol:
-        return True
+LINES_BY_CELL = [
+
+    [[1, 2, 3], [1, 4, 7], [1, 5, 9]],             # case 1 : coin
+
+    [[1, 2, 3], [2, 5, 8]],                        # case 2 : arête
+
+    [[1, 2, 3], [3, 6, 9], [3, 5, 7]],             # case 3 : coin
+
+    [[4, 5, 6], [1, 4, 7]],                        # case 4 : arête
+
+    [[4, 5, 6], [2, 5, 8], [1, 5, 9], [3, 5, 7]],  # case 5 : centre
+
+    [[4, 5, 6], [3, 6, 9]],                        # case 6 : arête
+
+    [[7, 8, 9], [1, 4, 7], [3, 5, 7]],             # case 7 : coin
+
+    [[7, 8, 9], [2, 5, 8]],                        # case 8 : arête
+
+    [[7, 8, 9], [3, 6, 9], [1, 5, 9]],             # case 9 : coin
+
+]
+ 
+ 
+def verifie_victoire(symbol, position):
+
+    for line in LINES_BY_CELL[position - 1]:
+
+        if grid[line[0] - 1] == symbol and grid[line[1] - 1] == symbol and grid[line[2] - 1] == symbol:
+
+            return True
+
     return False
 
 
@@ -96,7 +107,7 @@ def main():
         grid[position - 1] = symbol
         move_count = move_count + 1
 
-        if verifie_victoire(symbol):
+        if verifie_victoire(symbol, position):
             show_grid()
             print(f"Le joueur {player} a gagné !")
             break

@@ -87,27 +87,28 @@ Réponse : On remplace grille_pleine() par un compteur move_count. Au lieu de pa
 ---
 
 ## Partie 13 : Affiner la vérification de la victoire
-
+ 
 **Combien de lignes fait `verifie_victoire` ? Y a-t-il des morceaux de code presque identiques répétés ?**
-
-Réponse :
-
+ 
+Réponse : Elle fait 21 lignes. Oui, le même bloc "if ... == symbol and ... == symbol and ... == symbol: return True" est répété 8 fois. Seuls les numéros des cases changent.
+ 
 **Combien d'alignements gagnants existe-t-il sur une grille 3 × 3 ? (avec les numéros des cases, ex. 1-2-3)**
-
-Réponse :
-
+ 
+Réponse : Il y en a 8. Les lignes : 1-2-3, 4-5-6, 7-8-9. Les colonnes : 1-4-7, 2-5-8, 3-6-9. Les diagonales : 1-5-9, 3-5-7.
+ 
 **Après un coup, tous les alignements peuvent-ils avoir changé ? Lesquels vérifier si on vient de jouer la case 5 ? La case 1 ? La case 2 ?**
-
-Réponse :
-
+ 
+Réponse : Non, seulement ceux qui passent par la case jouée. Case 5 : 4-5-6, 2-5-8, 1-5-9, 3-5-7. Case 1 : 1-2-3, 1-4-7, 1-5-9. Case 2 : 1-2-3, 2-5-8.
+ 
 **Faut-il vérifier les alignements pour les deux joueurs, ou seulement pour celui qui vient de jouer ?**
-
-Réponse :
-
+ 
+Réponse : Seulement pour celui qui vient de jouer. Les symboles de l'autre joueur n'ont pas bougé, et s'il avait aligné 3 symboles, la partie serait déjà finie.
+ 
 **Quelle que soit la case jouée, combien d'alignements faut-il vérifier au maximum après un coup ?**
-
-Réponse :
-
+ 
+Réponse : 4 au maximum, quand on joue la case du centre. Un coin en a 3 et une arête en a 2.
+ 
 **Notre raisonnement pour le refactoring**
-
-Réponse :
+ 
+Réponse : On écrit les 8 alignements une seule fois dans une liste WINNING_LINES. On donne la case jouée à verifie_victoire, et la boucle ne vérifie que les alignements qui contiennent cette case, donc 4 au maximum au lieu de 8. On vérifie seulement le symbole du joueur qui vient de jouer. Le code est plus court, sans répétition, et le joueur voit exactement la même chose qu'avant.
+ 
