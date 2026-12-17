@@ -78,13 +78,6 @@ def verifie_victoire(symbol):
     return False
 
 
-def grille_pleine():
-    for cell in grid:
-        if cell != "X" and cell != "O":
-            return False
-    return True
-
-
 def main():
     move_count = 0
     show_rules()
